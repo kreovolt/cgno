@@ -1,0 +1,101 @@
+/* ЦГНО · основа: шрифт, цвета двух тем, сброс, текст статей. Редизайн 2026-12, «Полигон». */
+@font-face{font-family:permian;src:url('permiansanstypeface.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:permian;src:url('permiansanstypeface-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:permian;src:url('permiansanstypeface-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+
+:root{
+	/* фирменные цвета не меняются от темы */
+	--navy:#31465B;--navy-d:#23364A;--navy-dd:#162433;--orange:#EB6502;--sky:#EEF7FF;
+	/* роли: светлая тема, дневная смена */
+	--bg:#FFFFFF;--bg2:#EEF7FF;--bg3:#F5F9FD;--surf:#FFFFFF;--surf2:#F3F8FD;--line:#D6E2ED;--line2:#B9CBDC;
+	--ink:#1A2836;--head:#23364A;--mut:#51647A;
+	--acc:#EB6502;--acc-t:#B24A00;--acc-s:#FFEFE2;--cta:#C65400;--cta-h:#A84600;
+	--btn:#31465B;--btn-h:#23364A;--btn-ink:#FFFFFF;
+	--dot:#C9DAEA;--glow:#FFFFFF;--deep:#31465B;--deep2:#23364A;--deep-ink:#D3E0EC;--foot:#162433;
+	--str1:#C4D6E7;--str2:#8FA8BF;--str3:#52708C;
+	--shadow:0 1px 2px rgba(22,36,51,.05),0 10px 30px rgba(22,36,51,.08);
+	--shadow-pop:0 2px 6px rgba(22,36,51,.08),0 24px 60px rgba(22,36,51,.22);
+	--ok:#1E7F4F;--bad:#B42318;
+	/* размеры */
+	--r1:10px;--r2:16px;--r3:26px;
+	--wrap:83rem;--gut:clamp(16px,3.6vw,48px);--util:2.625rem;--bar:4.25rem;--hdr:calc(var(--util) + var(--bar) + 10px);--stick:calc(var(--bar) + 22px);--base:16px;--fs:var(--base);
+	--t-hero:clamp(2.25rem,min(1rem + 3vw,6.9svh),3.625rem);
+	--t-h1:clamp(1.875rem,1.3rem + 2.3vw,3.25rem);
+	--t-h2:clamp(1.75rem,1.25rem + 1.7vw,2.75rem);
+	--sec:clamp(64px,8vw,128px);
+	--ease:cubic-bezier(.22,.8,.26,1);
+	color-scheme:light;
+}
+@media (min-width:1700px) and (min-height:820px){:root{--base:clamp(16px,min(.94vw,1.62vh),30px)}}
+html[data-theme="dark"]{
+	/* тёмная тема, ночная смена */
+	--bg:#0E1A26;--bg2:#122130;--bg3:#132434;--surf:#16283A;--surf2:#1B3044;--line:#27405A;--line2:#3B5874;
+	--ink:#DCE7F1;--head:#F6FAFD;--mut:#A3B7C9;
+	--acc:#EB6502;--acc-t:#FF9C52;--acc-s:#3A2617;--cta:#C65400;--cta-h:#DA5C00;
+	--btn:#DCE8F3;--btn-h:#FFFFFF;--btn-ink:#162433;
+	--dot:#223A52;--deep:#1B3044;--deep2:#16283A;--deep-ink:#C3D3E1;--foot:#0A131C;
+	--str1:#2B4762;--str2:#26425C;--str3:#1C3247;
+	--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 34px rgba(0,0,0,.32);
+	--shadow-pop:0 2px 6px rgba(0,0,0,.4),0 28px 70px rgba(0,0,0,.55);
+	--ok:#6FD6A0;--bad:#D0392B;
+	color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:var(--stick)}
+body{margin:0;min-width:320px;font:400 1.0625rem/1.6 permian,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6,p,ul,ol,dl,dd,figure,blockquote,table{margin:0}
+h1,h2,h3,h4{font-weight:700;color:var(--head);line-height:1.2;text-wrap:balance}
+img,svg,video,iframe{max-width:100%}
+img{height:auto;border:0}
+a{color:var(--head)}
+a:hover{color:var(--acc-t)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--orange);color:#fff}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:var(--r1);background:var(--navy-d);color:#fff;font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px;color:#fff}
+
+/* значки: двухслойный Phosphor, второй слой оранжевый */
+.i{display:inline-block;flex:0 0 auto;width:1.375em;height:1.375em;vertical-align:-.3em}
+.i .i2{fill:var(--orange);opacity:.42}
+.cg-btn .i2,.cg-form .cg-btn .i2{fill:currentColor;opacity:.3}
+/* служебные значки — только контур: шапка, меню, поиск, окна */
+.cg-bar .i2,.cg-util .i2,.cg-mbar .i2,.cg-theme .i2,.cg-eye .i2,.cg-search .i2,.cg-filter .i2,.modal .close .i2,.modal__theme .i2{display:none}
+
+/* объекты полигона: своя картинка для каждой темы */
+.cg-tile{display:block;position:relative}
+.cg-tile img{display:block;width:100%;height:auto}
+.cg-tile .t-n,html[data-theme="dark"] .cg-tile .t-d{display:none}
+html[data-theme="dark"] .cg-tile .t-n{display:block}
+
+/* Текст страниц из редактора: курсы, новости, сведения */
+.text{font-size:1.0625rem;line-height:1.68;overflow-wrap:anywhere}
+.text>*+*{margin-top:.85em}
+.text h1{font-size:1.75rem}
+.text h2{font-size:1.5625rem;margin-top:1.7em;letter-spacing:-.012em}
+.text h3{font-size:1.25rem;margin-top:1.4em}
+.text h4{font-size:1.0625rem;margin-top:1.1em}
+.text ul,.text ol{padding-left:1.35em}
+.text ul{list-style:none;padding-left:0}
+.text ul>li{position:relative;padding-left:1.45em}
+.text ul>li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.text li+li{margin-top:.4em}
+.text a{color:var(--head);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.text a:hover{color:var(--acc-t)}
+.text img{border-radius:var(--r1)}
+.text figure{display:block;max-width:100%}
+.text figcaption{font-size:.875rem;color:var(--mut);padding-top:6px}
+.text table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.45}
+.text th,.text td{padding:12px 14px;border:0!important;border-bottom:1px solid var(--line)!important;vertical-align:top;text-align:left}
+.text th{background:var(--deep);color:#fff;font-weight:700}
+.text tbody tr:nth-child(even) td{background:var(--bg3)}
+.text blockquote{padding:18px 22px;border-radius:var(--r2);background:var(--bg2)}
+.text iframe{border:0;border-radius:var(--r1)}
+.scrolled{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.over{overflow:hidden}
+.alignc{text-align:center}
+html[data-theme="dark"] .text [style*="color"]{color:inherit!important;background-color:transparent!important}

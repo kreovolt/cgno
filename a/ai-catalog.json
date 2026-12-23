@@ -1,0 +1,42 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "ЦГНО — Центр горно-нефтяного обучения",
+    "identifier": "did:web:cgno.ru"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:cgno.ru:skill:cgno-courses",
+      "displayName": "Курсы, направления и контакты ЦГНО",
+      "type": "text/markdown",
+      "url": "https://cgno.ru/.well-known/agent-skills/cgno-courses/SKILL.md",
+      "representativeQueries": [
+        "курсы охраны труда в Перми",
+        "где пройти обучение ДОПОГ в Перми",
+        "профессиональная переподготовка дистанционно",
+        "лицензия учебного центра ЦГНО",
+        "контакты ЦГНО в Березниках"
+      ]
+    },
+    {
+      "identifier": "urn:air:cgno.ru:index:agent-skills",
+      "displayName": "Индекс навыков для агентов cgno.ru",
+      "type": "application/json",
+      "url": "https://cgno.ru/.well-known/agent-skills/index.json",
+      "representativeQueries": [
+        "agent skills for cgno.ru",
+        "how can an agent use cgno.ru"
+      ]
+    },
+    {
+      "identifier": "urn:air:cgno.ru:sitemap:pages",
+      "displayName": "Карта сайта cgno.ru",
+      "type": "application/xml",
+      "url": "https://cgno.ru/sitemap.xml",
+      "representativeQueries": [
+        "все страницы сайта cgno.ru",
+        "список курсов учебного центра ЦГНО"
+      ]
+    }
+  ]
+}
