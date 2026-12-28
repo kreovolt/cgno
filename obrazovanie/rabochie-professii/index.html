@@ -51,10 +51,34 @@ window.addEventListener('submit',function(e){if((e.target.method||'get')!=='get'
 <link rel="preload" href="a/permiansanstypeface.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
+<style>
+.cg-top--find{padding-bottom:clamp(26px,3vw,48px);margin-bottom:clamp(28px,3.4vw,52px)}
+.cg-find{position:relative;max-width:680px;margin-top:24px;scroll-margin-top:calc(var(--stick) + 8px)}
+.cg-find input[type="search"]{width:100%;height:3.75rem;padding:0 56px 0 54px;border:1.5px solid var(--line2);border-radius:18px;background:var(--surf);color:var(--ink);font-size:1.0625rem;text-overflow:ellipsis}
+.cg-find input[type="search"]::placeholder{color:var(--mut);opacity:1}
+.cg-find input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none}
+.cg-find input[type="search"]:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px color-mix(in srgb,var(--orange) 18%,transparent)}
+.cg-find .i2{fill:none}
+.cg-find>.i{position:absolute;left:18px;top:calc(1.875rem - 12px);width:24px;height:24px;color:var(--mut);pointer-events:none}
+.cg-find button{position:absolute;right:6px;top:calc(1.875rem - 23px);display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:0;border-radius:13px;background:transparent;color:var(--head)}
+.cg-find button:hover{background:var(--bg2)}
+.cg-find button[hidden]{display:none}
+.cg-find button .i{width:20px;height:20px}
+.cg-find__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin:0 0 16px}
+.cg-find__head .cg-listhead{margin:0}
+.cg-find__n{margin:0;color:var(--mut);font-weight:700}
+.cg-find__near{margin:0 0 12px;color:var(--mut)}
+.cg-sort.is-off{display:none}
+.cg-picks>.pick:first-child{margin-top:clamp(44px,5vw,64px)}
+.cg-picks>.pick:last-child{margin-bottom:0}
+.kurs .kursshort+.kurstitle{font-weight:400;font-size:.9375rem;line-height:1.45;letter-spacing:0;color:var(--mut)}
+.kurs .kursshort:has(+.kurstitle){padding:0;border-radius:0;background:none;color:var(--head);font-size:1.125rem;line-height:1.3;letter-spacing:-.008em}
+@media (max-width:767px){.cg-top--find .cg-pagehead__tile{display:none}.cg-top--find .cg-lead{margin-top:12px;font-size:1rem;line-height:1.5}.cg-find{margin-top:18px}}
+</style>
 <div id="main">
 <a class="skip-link" href="#content-start">Перейти к содержанию</a>
 <div id="header" class="esc">
-	<div class="cg-a11y" id="a11y-panel" role="region" aria-label="Настройки версии для слабовидящих">
+	<div class="cg-a11y" id="a11y-panel" role="region" aria-label="Настройки версии для слабовидящих"><!--noindex-->
 		<div class="cg-a11y__in">
 			<div class="cg-a11y__group"><span>Шрифт:</span>
 				<button type="button" data-size="0" aria-label="Обычный размер шрифта">A</button>
@@ -76,7 +100,7 @@ window.addEventListener('submit',function(e){if((e.target.method||'get')!=='get'
 				<button type="button" data-a11y-reset>Обычная версия сайта</button>
 			</div>
 		</div>
-	</div>
+	<!--/noindex--></div>
 	<div class="cg-util">
 		<div class="cg-wrap cg-util__in">
 			<ul class="cg-util__cities">
@@ -123,13 +147,20 @@ window.addEventListener('submit',function(e){if((e.target.method||'get')!=='get'
 </div>
 
 <main id="content-start">
-	<div class="cg-top">
+	<div class="cg-top cg-top--find">
 		<div class="cg-wrap">
 			<div class="bread"><nav class="breadcrumbs"><ul class="breadcrumb" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><meta itemprop="position" content="1" /><a href="./" title="Главная"  itemprop="item"><span itemprop="name">Главная</span></a></li><li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><meta itemprop="position" content="2" /><a href="obrazovanie/" title="Курсы обучения"  itemprop="item"><span itemprop="name">Курсы обучения</span></a></li></ul></nav>Профессиональное обучение</div>
 			<div class="cg-pagehead cg-pagehead--tile">
 				<div>
-					<h1>Профессиональное обучение</h1>
-					<p class="cg-lead">Выберите программу — на странице курса указаны срок, стоимость и документ по окончании. Не нашли нужное — позвоните или оставьте заявку, подберём.</p>
+					<h1>Обучение рабочим профессиям в Перми</h1>
+					<p class="cg-lead">Введите профессию, например «сварщик» или «электромонтёр». Если подходят несколько программ, сравните сроки и стоимость и откройте нужную.</p>
+					<form class="cg-find" action="rezultaty-poiska" method="get" role="search" data-find="#kurs-list" data-stop="">
+						<input type="hidden" name="advsearch" value="allwords">
+						<svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" class="i2"/><path d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+						<label class="visually-hidden" for="kurs-find">Найти программу в разделе</label>
+						<input id="kurs-find" type="search" name="search" placeholder="Например, сварщик" autocomplete="off" enterkeyhint="search" toolparamdescription="Название курса или специальности, например «охрана труда» или «ДОПОГ»">
+						<button type="button" data-find-reset aria-label="Сбросить поиск" hidden><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z" class="i2"/><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+					</form>
 				</div>
 				<span class="cg-tile cg-pagehead__tile" aria-hidden="true"><img class="t-d" src="a/professii-d.webp" alt="" width="760" height="600" decoding="async" loading="lazy"><img class="t-n" src="a/professii-n.webp" alt="" width="760" height="600" decoding="async" loading="lazy"></span>
 			</div>
@@ -138,6 +169,201 @@ window.addEventListener('submit',function(e){if((e.target.method||'get')!=='get'
 	<div class="cg-wrap">
 		<div class="cg-layout">
 			<div class="content">
+				<div class="cg-find__head">
+					<h2 class="cg-listhead" id="kursy">Выбрать курс</h2>
+					<p class="cg-find__n" role="status" data-find-count></p>
+				</div>
+				<p class="cg-find__near" data-find-near hidden>Точного совпадения нет. Похожие программы:</p>
+				<div class="cg-sort" role="group" aria-label="Порядок курсов" data-sort="#kurs-list" hidden>
+					<button type="button" data-by="" aria-pressed="true">По порядку</button>
+					<button type="button" data-by="price" aria-pressed="false">Сначала дешевле</button>
+					<button type="button" data-by="days" aria-pressed="false">Сначала короче</button>
+				</div>
+				<div id="kurs-list" class="content">
+<a href="obrazovanie/rabochie-professii/burilshhik-kapitalnogo-remonta-skvazhin" class="kurs" data-slova="бурение крс">
+	<div class="kurstitle">Бурильщик капитального ремонта скважин</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/operator-tehnologicheskih-ustanovok" class="kurs" data-slova="">
+	<div class="kurstitle">Оператор технологических установок</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/mashinist-kompressornyh-ustanovok" class="kurs" data-slova="компрессорщик компрессор">
+	<div class="kurstitle">Машинист компрессорных установок</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/burilshhik-erbs-na-neft-i-gaz" class="kurs" data-slova="бурение">
+	<div class="kurstitle">Бурильщик ЭРБС на нефть и газ</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/vyshkomontazhnik" class="kurs" data-slova="вышка">
+	<div class="kurstitle">Вышкомонтажник</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/pomoshhnik-burilshhika-erbs-na-neft-i-gaz-pervyj-vtoroj" class="kurs" data-slova="бурение">
+	<div class="kurstitle">Помощник бурильщика ЭРБС на нефть и газ  (первый, второй)</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/slesar-po-remontu-tehnologicheskih-ustanovok" class="kurs" data-slova="">
+	<div class="kurstitle">Слесарь по ремонту технологических установок</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/mashinist-burovyh-ustanovok-na-neft-i-gaz" class="kurs" data-slova="бурение">
+	<div class="kurstitle">Машинист буровых установок на нефть и газ</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/laborant-himicheskogo-analiza" class="kurs" data-slova="">
+	<div class="kurstitle">Лаборант химического анализа</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/operator-po-dobyche-nefti-i-gaza" class="kurs" data-slova="">
+	<div class="kurstitle">Оператор по добыче нефти и газа</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/operator-po-issledovaniyu-skvazhin" class="kurs" data-slova="">
+	<div class="kurstitle">Оператор по исследованию скважин</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/operator-pulta-upravleniya-v-dobyche-nefti-i-gaza" class="kurs" data-slova="">
+	<div class="kurstitle">Оператор пульта управления в добыче нефти и газа</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/slesar-po-remontu-promyslovogo-neftegazovogo-oborudovaniya" class="kurs" data-slova="">
+	<div class="kurstitle">Слесарь по ремонту промыслового нефтегазового оборудования</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/mashinist-podyomnika" class="kurs" data-slova="">
+	<div class="kurstitle">Машинист подъёмника</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/elektromonter-po-remontu-i-obsluzhivaniyu-elektrooborudovaniya" class="kurs" data-slova="электрик">
+	<div class="kurstitle">Электромонтер по ремонту и обслуживанию электрооборудования</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/slesar-po-ekspluatacii-i-remontu-gazovogo-oborudovaniya" class="kurs" data-slova="газовщик газовик">
+	<div class="kurstitle">Слесарь по эксплуатации и ремонту газового оборудования</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/mashinist-krana-gusenichnogo" class="kurs" data-slova="крановщик">
+	<div class="kurstitle">Машинист крана гусеничного</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/laborant-po-analizu-gazov-i-pyli" class="kurs" data-slova="">
+	<div class="kurstitle">Лаборант по анализу газов и пыли</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">1 неделя</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/mashinist-krana-manipulyatora" class="kurs" data-slova="крановщик манипулятор кму">
+	<div class="kurstitle">Машинист крана-манипулятора</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/mashinist-kozlovogo-krana" class="kurs" data-slova="крановщик">
+	<div class="kurstitle">Машинист козлового крана</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/mashinist-krana-kranovshhik" class="kurs" data-slova="кран">
+	<div class="kurstitle">Машинист крана (крановщик)</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/kranovshhik-mashinist-avtomobilnyh-kranov-kranov-na-specialnom-shassi-avtomobilnogo-tipa" class="kurs" data-slova="автокран автокрановщик кран">
+	<div class="kurstitle">Крановщик (машинист) автомобильных кранов, кранов на специальном шасси автомобильного типа</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/stropalshhik" class="kurs" data-slova="строповка">
+	<div class="kurstitle">Стропальщик</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/elektrogazosvarshhik" class="kurs" data-slova="сварщик сварка сварочные газосварщик газосварка электросварщик электросварка">
+	<div class="kurstitle">Электрогазосварщик</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/peskostrujshhik" class="kurs" data-slova="пескоструй">
+	<div class="kurstitle">Пескоструйщик</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/chistilshhik-apparatchik" class="kurs" data-slova="">
+	<div class="kurstitle">Чистильщик (аппаратчик)</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/slesar-remontnik" class="kurs" data-slova="">
+	<div class="kurstitle">Слесарь-ремонтник</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/gazorezchik" class="kurs" data-slova="резчик резка">
+	<div class="kurstitle">Газорезчик</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/malyar" class="kurs" data-slova="малярные покраска окраска">
+	<div class="kurstitle">Маляр</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/svarshhik-ruchnoj-i-dugovoj-svarki-neplavyashhimsya-elektrodom-v-zashhitnyh-gazah" class="kurs" data-slova="сварка сварочные аргонщик аргонная аргонодуговая">
+	<div class="kurstitle">Сварщик ручной и дуговой сварки неплавящимся электродом в защитных газах</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">32 дня</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/montazhnik-naruzhnyh-truboprovodov" class="kurs" data-slova="">
+	<div class="kurstitle">Монтажник наружных трубопроводов</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext"> от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/montazhnik-tehnologicheskih-truboprovodov" class="kurs" data-slova="">
+	<div class="kurstitle">Монтажник технологических трубопроводов</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/defektoskopist-rentgeno-gammagrafirovaniya" class="kurs" data-slova="дефектоскопия неразрушающий контроль рентген">
+	<div class="kurstitle">Дефектоскопист рентгено-, гаммаграфирования</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/izolirovshhik-na-termoizolyacii" class="kurs" data-slova="теплоизоляция">
+	<div class="kurstitle">Изолировщик на термоизоляции</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/dozimetrist" class="kurs" data-slova="дозиметрия радиационный контроль">
+	<div class="kurstitle">Дозиметрист</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+<a href="obrazovanie/rabochie-professii/mashinist-rastvoronasosa" class="kurs" data-slova="">
+	<div class="kurstitle">Машинист растворонасоса</div>
+	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 4 недель</span></span></div>
+	<span class="button">Подробнее</span>
+</a>
+
+				</div>
+				<p class="cg-filter__empty" id="kurs-list-empty" hidden>В этом разделе такого курса нет. Попробуйте <a href="rezultaty-poiska" data-find-site>поиск по всему сайту</a> или позвоните — подскажем.</p>
+				<div class="cg-picks">
 <div class="pick">
 <h2>Краны</h2>
 <div class="picklinks">
@@ -167,201 +393,7 @@ window.addEventListener('submit',function(e){if((e.target.method||'get')!=='get'
 </table>
 </div>
 
-				<h2 class="cg-listhead" id="kursy">Выбрать курс</h2>
-				<div class="cg-filter">
-					<svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" class="i2"/><path d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
-					<label class="visually-hidden" for="kurs-filter">Найти курс в разделе</label>
-					<input id="kurs-filter" type="search" placeholder="Найти в этом разделе" data-filter="#kurs-list" autocomplete="off">
 				</div>
-				<div class="cg-sort" role="group" aria-label="Порядок курсов" data-sort="#kurs-list" hidden>
-					<button type="button" data-by="" aria-pressed="true">По порядку</button>
-					<button type="button" data-by="price" aria-pressed="false">Сначала дешевле</button>
-					<button type="button" data-by="days" aria-pressed="false">Сначала короче</button>
-				</div>
-				<div id="kurs-list" class="content">
-<a href="obrazovanie/rabochie-professii/burilshhik-kapitalnogo-remonta-skvazhin" class="kurs">
-	<div class="kurstitle">Бурильщик капитального ремонта скважин</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/operator-tehnologicheskih-ustanovok" class="kurs">
-	<div class="kurstitle">Оператор технологических установок</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/mashinist-kompressornyh-ustanovok" class="kurs">
-	<div class="kurstitle">Машинист компрессорных установок</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/burilshhik-erbs-na-neft-i-gaz" class="kurs">
-	<div class="kurstitle">Бурильщик ЭРБС на нефть и газ</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/vyshkomontazhnik" class="kurs">
-	<div class="kurstitle">Вышкомонтажник</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/pomoshhnik-burilshhika-erbs-na-neft-i-gaz-pervyj-vtoroj" class="kurs">
-	<div class="kurstitle">Помощник бурильщика ЭРБС на нефть и газ  (первый, второй)</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/slesar-po-remontu-tehnologicheskih-ustanovok" class="kurs">
-	<div class="kurstitle">Слесарь по ремонту технологических установок</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/mashinist-burovyh-ustanovok-na-neft-i-gaz" class="kurs">
-	<div class="kurstitle">Машинист буровых установок на нефть и газ</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/laborant-himicheskogo-analiza" class="kurs">
-	<div class="kurstitle">Лаборант химического анализа</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/operator-po-dobyche-nefti-i-gaza" class="kurs">
-	<div class="kurstitle">Оператор по добыче нефти и газа</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/operator-po-issledovaniyu-skvazhin" class="kurs">
-	<div class="kurstitle">Оператор по исследованию скважин</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/operator-pulta-upravleniya-v-dobyche-nefti-i-gaza" class="kurs">
-	<div class="kurstitle">Оператор пульта управления в добыче нефти и газа</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/slesar-po-remontu-promyslovogo-neftegazovogo-oborudovaniya" class="kurs">
-	<div class="kurstitle">Слесарь по ремонту промыслового нефтегазового оборудования</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/mashinist-podyomnika" class="kurs">
-	<div class="kurstitle">Машинист подъёмника</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/elektromonter-po-remontu-i-obsluzhivaniyu-elektrooborudovaniya" class="kurs">
-	<div class="kurstitle">Электромонтер по ремонту и обслуживанию электрооборудования</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/slesar-po-ekspluatacii-i-remontu-gazovogo-oborudovaniya" class="kurs">
-	<div class="kurstitle">Слесарь по эксплуатации и ремонту газового оборудования</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/mashinist-krana-gusenichnogo" class="kurs">
-	<div class="kurstitle">Машинист крана гусеничного</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/laborant-po-analizu-gazov-i-pyli" class="kurs">
-	<div class="kurstitle">Лаборант по анализу газов и пыли</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">1 неделя</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/mashinist-krana-manipulyatora" class="kurs">
-	<div class="kurstitle">Машинист крана-манипулятора</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/mashinist-kozlovogo-krana" class="kurs">
-	<div class="kurstitle">Машинист козлового крана</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/mashinist-krana-kranovshhik" class="kurs">
-	<div class="kurstitle">Машинист крана (крановщик)</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/kranovshhik-mashinist-avtomobilnyh-kranov-kranov-na-specialnom-shassi-avtomobilnogo-tipa" class="kurs">
-	<div class="kurstitle">Крановщик (машинист) автомобильных кранов, кранов на специальном шасси автомобильного типа</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/stropalshhik" class="kurs">
-	<div class="kurstitle">Стропальщик</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/elektrogazosvarshhik" class="kurs">
-	<div class="kurstitle">Электрогазосварщик</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/peskostrujshhik" class="kurs">
-	<div class="kurstitle">Пескоструйщик</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/chistilshhik-apparatchik" class="kurs">
-	<div class="kurstitle">Чистильщик (аппаратчик)</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/slesar-remontnik" class="kurs">
-	<div class="kurstitle">Слесарь-ремонтник</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">2 недели</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/gazorezchik" class="kurs">
-	<div class="kurstitle">Газорезчик</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/malyar" class="kurs">
-	<div class="kurstitle">Маляр</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/svarshhik-ruchnoj-i-dugovoj-svarki-neplavyashhimsya-elektrodom-v-zashhitnyh-gazah" class="kurs">
-	<div class="kurstitle">Сварщик ручной и дуговой сварки неплавящимся электродом в защитных газах</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">32 дня</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/montazhnik-naruzhnyh-truboprovodov" class="kurs">
-	<div class="kurstitle">Монтажник наружных трубопроводов</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext"> от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/montazhnik-tehnologicheskih-truboprovodov" class="kurs">
-	<div class="kurstitle">Монтажник технологических трубопроводов</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/defektoskopist-rentgeno-gammagrafirovaniya" class="kurs">
-	<div class="kurstitle">Дефектоскопист рентгено-, гаммаграфирования</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/izolirovshhik-na-termoizolyacii" class="kurs">
-	<div class="kurstitle">Изолировщик на термоизоляции</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/dozimetrist" class="kurs">
-	<div class="kurstitle">Дозиметрист</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 2 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-<a href="obrazovanie/rabochie-professii/mashinist-rastvoronasosa" class="kurs">
-	<div class="kurstitle">Машинист растворонасоса</div>
-	<div><span class="opt"><span class="opttitle">Стоимость: </span><span class="opttext">от 8 000 ₽</span></span><span class="opt"><span class="opttitle">Срок: </span><span class="opttext">от 4 недель</span></span></div>
-	<span class="button">Подробнее</span>
-</a>
-
-				</div>
-				<p class="cg-filter__empty" id="kurs-list-empty" hidden>В этом разделе такого курса нет. Попробуйте <a href="rezultaty-poiska">поиск по всему сайту</a> или позвоните — подскажем.</p>
 			</div>
 			<aside class="sidebar" aria-label="Другие курсы">
 				<div class="cg-cta">
@@ -711,6 +743,7 @@ window.addEventListener('submit',function(e){if((e.target.method||'get')!=='get'
 			<a href="https://minobrnauki.gov.ru/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96H24L128,32Z" class="i2"/><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></svg>Министерство науки и высшего образования РФ</a>
 			<a href="https://edu.gov.ru/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96H24L128,32Z" class="i2"/><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></svg>Министерство просвещения РФ</a>
 			<a href="https://minobr.permkrai.ru/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96H24L128,32Z" class="i2"/><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></svg>Министерство образования и науки Пермского края</a>
+			<a class="cg-foot__dev" href="https://kreovolt.ru/" target="_blank" rel="noopener nofollow">Разработано <img src="a/kreovolt-horizontal-white.svg" alt="KreoVolt" width="108" height="20" loading="lazy"></a>
 		</div>
 	</div>
 </footer>
@@ -719,7 +752,7 @@ window.addEventListener('submit',function(e){if((e.target.method||'get')!=='get'
 	<button type="button" class="cg-btn cg-btn--accent" data-call="#call">Записаться</button>
 </div>
 
-<div id="call" class="modal" role="dialog" aria-modal="true" aria-labelledby="call-title">
+<div id="call" class="modal" role="dialog" aria-modal="true" aria-labelledby="call-title"><!--noindex-->
 	<div class="modalinner">
 		<div class="modal__title" id="call-title">Заявка на обучение</div>
 		<div class="modal__course" data-course></div>
@@ -739,16 +772,16 @@ window.addEventListener('submit',function(e){if((e.target.method||'get')!=='get'
 		<button type="button" class="modal__theme" data-theme-toggle aria-label="Включить тёмную тему"><svg class="i to-dark" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M210.69,158.18A88,88,0,1,1,97.82,45.31,96.08,96.08,0,0,0,192,160,96.78,96.78,0,0,0,210.69,158.18Z" class="i2"/><path d="M240,96a8,8,0,0,1-8,8H216v16a8,8,0,0,1-16,0V104H184a8,8,0,0,1,0-16h16V72a8,8,0,0,1,16,0V88h16A8,8,0,0,1,240,96ZM144,56h8v8a8,8,0,0,0,16,0V56h8a8,8,0,0,0,0-16h-8V32a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16Zm72.77,97a8,8,0,0,1,1.43,8A96,96,0,1,1,95.07,37.8a8,8,0,0,1,10.6,9.06A88.07,88.07,0,0,0,209.14,150.33,8,8,0,0,1,216.77,153Zm-19.39,14.88c-1.79.09-3.59.14-5.38.14A104.11,104.11,0,0,1,88,64c0-1.79,0-3.59.14-5.38A80,80,0,1,0,197.38,167.86Z"/></svg><svg class="i to-light" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" class="i2"/><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></button>
 		<button type="button" class="close" aria-label="Закрыть"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z" class="i2"/><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
 	</div>
-</div>
-<div id="success" class="modal" role="dialog" aria-modal="true" aria-labelledby="success-title">
+<!--/noindex--></div>
+<div id="success" class="modal" role="dialog" aria-modal="true" aria-labelledby="success-title"><!--noindex-->
 	<div class="modalinner">
 		<svg class="i modal__ok" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,128c0,12.51-17.82,21.95-22.68,33.69-4.68,11.32,1.42,30.65-7.78,39.85s-28.53,3.1-39.85,7.78C150,214.18,140.5,232,128,232s-22-17.82-33.69-22.68c-11.32-4.68-30.65,1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82,150,24,140.5,24,128s17.82-22,22.68-33.69C51.36,83,45.26,63.66,54.46,54.46S83,51.36,94.31,46.68C106.05,41.82,115.5,24,128,24S150,41.82,161.69,46.68c11.32,4.68,30.65-1.42,39.85,7.78s3.1,28.53,7.78,39.85C214.18,106.05,232,115.5,232,128Z" class="i2"/><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z"/></svg>
 		<div class="modal__title" id="success-title">Заявка отправлена</div>
 		<p style="margin-top:10px">Спасибо! Специалист учебного центра свяжется с вами в рабочее время.</p>
 		<button type="button" class="close" aria-label="Закрыть"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z" class="i2"/><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
 	</div>
-</div>
-<div id="search" class="modal" role="dialog" aria-modal="true" aria-labelledby="search-title">
+<!--/noindex--></div>
+<div id="search" class="modal" role="dialog" aria-modal="true" aria-labelledby="search-title"><!--noindex-->
 	<div class="modalinner">
 		<div class="modal__title" id="search-title">Поиск курса</div>
 		<form action="rezultaty-poiska" method="get" class="cg-search" role="search" data-instant>
@@ -761,8 +794,8 @@ window.addEventListener('submit',function(e){if((e.target.method||'get')!=='get'
 		<p class="modal__hint">Можно писать коротко: «трактор Б», «А3», «стропальщик», «ДОПОГ».</p>
 		<button type="button" class="close" aria-label="Закрыть"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z" class="i2"/><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
 	</div>
-</div>
-<div id="phones" class="modal" role="dialog" aria-modal="true" aria-labelledby="phones-title">
+<!--/noindex--></div>
+<div id="phones" class="modal" role="dialog" aria-modal="true" aria-labelledby="phones-title"><!--noindex-->
 	<div class="modalinner">
 		<div class="modal__title" id="phones-title">Позвонить в учебный центр</div>
 		<div class="cg-phones">
@@ -773,11 +806,11 @@ window.addEventListener('submit',function(e){if((e.target.method||'get')!=='get'
 		<button type="button" data-call="#call" class="cg-btn cg-btn--block" style="margin-top:14px">Заказать обратный звонок</button>
 		<button type="button" class="close" aria-label="Закрыть"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z" class="i2"/><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
 	</div>
-</div>
-<div class="cg-cookie" id="cookie-note" role="region" aria-label="Согласие на cookie" hidden>
+<!--/noindex--></div>
+<div class="cg-cookie" id="cookie-note" role="region" aria-label="Согласие на cookie" hidden><!--noindex-->
 	<p>Мы используем cookie и сервис Яндекс Метрика, чтобы понимать, как посетители пользуются сайтом. Метрика включится, только если вы согласитесь. Подробнее — в <a href="politika-obrabotki-personalnyh-dannyh">политике обработки персональных данных</a>.</p>
 	<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="cg-btn" data-cookie="1">Принять</button><button type="button" class="cg-btn cg-btn--ghost" data-cookie="0">Отказаться</button></div>
-</div>
+<!--/noindex--></div>
 
 <script>
 (function(){
@@ -960,6 +993,7 @@ $$('form[data-instant]').forEach(function(form){
 </script>
 <script type="module" src="a/ui.js"></script>
 
+<script type="module" src="a/razdel.js"></script>
 
 </body>
 </html>
