@@ -456,6 +456,11 @@ html[data-theme="dark"]:not([class*="a11y-"]) .map ymaps[class$="ground-pane"]{f
 .cg-foot__bottom{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin:56px 0 0;padding:22px 0;border-top:1px solid rgba(255,255,255,.13);font-size:.8125rem}
 .cg-foot__gov{margin:0;padding:18px 0 30px}
 .cg-foot__gov a{display:inline-flex;align-items:center;gap:8px}
+#footer .cg-foot__dev{gap:10px;margin-left:auto;color:#A9BDD0}
+.cg-foot__dev img{display:block;width:108px;height:20px;opacity:.62;transition:opacity .2s}
+#footer .cg-foot__dev:hover{color:#fff;text-decoration:none}
+.cg-foot__dev:hover img,.cg-foot__dev:focus-visible img{opacity:1}
+@media(max-width:1199px){#footer .cg-foot__dev{margin-left:0;flex-basis:100%;margin-top:8px}}
 .soc .vk{display:inline-flex;align-items:center;gap:10px;font-weight:700}
 .soc .vk .i{width:26px;height:26px;padding:3px;border-radius:7px;background:#0077FF;color:#fff}
 
@@ -530,6 +535,9 @@ html.a11y-inv,html.a11y-inv body{background:#000!important}
 html.a11y-inv *:not(.cg-a11y):not(.cg-a11y *){background-color:#000!important;background-image:none!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important}
 html.a11y-inv img{filter:grayscale(1)}
 html.a11y-inv .cg-logo img{filter:invert(1) grayscale(1)}
+html.a11y-on .cg-foot__dev img{opacity:1}
+html.a11y-bw #footer .cg-foot__dev img,html.a11y-blue #footer .cg-foot__dev img{background-color:transparent!important;filter:brightness(0)}
+html.a11y-noimg .cg-foot__dev::after{content:"KreoVolt"}
 html.a11y-blue,html.a11y-blue body{background:#9DD1FF!important}
 html.a11y-blue *:not(.cg-a11y):not(.cg-a11y *){background-color:#9DD1FF!important;background-image:none!important;color:#063462!important;border-color:#063462!important;box-shadow:none!important}
 html[class*="a11y-"] a{text-decoration:underline!important}
