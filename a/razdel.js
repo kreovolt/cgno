@@ -79,6 +79,7 @@ function start(form) {
   const cards = items.map(it => card(text(it, '.kurstitle') + ' ' + text(it, '.kursshort'), it.dataset.slova)), stop = words(form.dataset.stop || '');
   const count = d.querySelector('[data-find-count]'), close = d.querySelector('[data-find-near]'), empty = d.querySelector(form.dataset.find + '-empty');
   const site = d.querySelector('[data-find-site]'), sort = d.querySelector(`[data-sort="${form.dataset.find}"]`), siteUrl = site?.getAttribute('href');
+  const picks = [...d.querySelectorAll('.cg-picks .pick')];
   const shown = () => [...list.querySelectorAll('.kurs')].filter(it => !it.hidden);
   function apply() {
     const q = inp.value.trim(), {on, exact} = search(cards, q, {stop}), n = on.filter(Boolean).length;
@@ -88,6 +89,9 @@ function start(form) {
     if (empty) empty.hidden = n > 0;
     if (site) site.setAttribute('href', q ? siteUrl + '?advsearch=allwords&search=' + encodeURIComponent(q) : siteUrl);
     if (sort) sort.classList.toggle('is-off', n < 2);
+    // при поиске остаются подборки с найденными программами: «сварщик» → сравнение двух курсов сварки
+    const urls = new Set(items.filter((it, i) => on[i]).map(it => it.href));
+    picks.forEach(p => { p.hidden = n < items.length && ![...p.querySelectorAll('a')].some(a => urls.has(a.href)); });
     return n;
   }
   /** Первая найденная карточка ниже экрана или под клавиатурой телефона: подтянуть поле к шапке. */
